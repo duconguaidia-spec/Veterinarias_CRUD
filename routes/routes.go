@@ -18,4 +18,9 @@ r.HandleFunc("/especialidades", controllers.GetAllEspecialidades).Methods("GET")
 	r.HandleFunc("/productos-veterinaria/{id}", controllers.UpdateProductoVeterinaria).Methods("PUT")
 	r.HandleFunc("/productos-veterinaria/{id}", controllers.DeleteProductoVeterinaria).Methods("DELETE")
 
+	r.HandleFunc("/resenas-veterinaria", controllers.GetAllResenasVeterinaria).Methods("GET")
+	r.HandleFunc("/resenas-veterinaria/{id}", controllers.GetResenaVeterinariaByID).Methods("GET")
+	r.HandleFunc("/resenas-veterinaria", controllers.CreateResenaVeterinaria).Methods("POST")
+	r.HandleFunc("/resenas-veterinaria/{id}", controllers.UpdateResenaVeterinaria).Methods("PUT")
+	r.HandleFunc("/resenas-veterinaria/{id}", controllers.DeleteResenaVeterinaria).Methods("DELETE")
 }
