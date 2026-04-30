@@ -48,3 +48,17 @@ func CreateEspecialidad(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, 201, e)
 }
+
+func UpdateEspecialidad(w http.ResponseWriter, r *http.Request) {
+	id := mux.Vars(r)["id"]
+	var e models.Especialidad
+	json.NewDecoder(r.Body).Decode(&e)
+	_, err := config.DB.Exec(`UPDATE "Especialidad" SET nombre_especialidad=$1, activo=$2 WHERE id_especialidad=$3`,
+		e.NombreEspecialidad, e.Activo, id)
+	if err != nil {
+		respondJSON(w, 500, map[string]string{"error": err.Error()})
+		return
+	}
+	respondJSON(w, 200, map[string]string{"message": "Especialidad actualizada"})
+}
+
