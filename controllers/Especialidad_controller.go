@@ -37,3 +37,14 @@ func GetEspecialidadByID(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, 200, e)
 }
+func CreateEspecialidad(w http.ResponseWriter, r *http.Request) {
+	var e models.Especialidad
+	json.NewDecoder(r.Body).Decode(&e)
+	err := config.DB.QueryRow(`INSERT INTO "Especialidad" (nombre_especialidad, activo) VALUES ($1,$2) RETURNING id_especialidad`,
+		e.NombreEspecialidad, e.Activo).Scan(&e.ID)
+	if err != nil {
+		respondJSON(w, 500, map[string]string{"error": err.Error()})
+		return
+	}
+	respondJSON(w, 201, e)
+}
