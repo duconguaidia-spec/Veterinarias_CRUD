@@ -17,3 +17,12 @@ type ProductoVeterinaria struct {
 	FechaCreacion *time.Time `json:"fecha_creacion"`
 	FechaModificacion *time.Time `json:"fecha_modificacion"`
 }
+type ResenaVeterinaria struct {
+	ID int `json:"id_resena"`
+	IDVeterinaria *int `json:"id_veterinaria"`
+	IDUsuario *int `json:"id_usuario"`
+	Calificacion *int `json:"calificacion"`
+	Comentario *string `json:"comentario"`
+	FechaCreacion *time.Time `json:"fecha_creacion"`
+	FechaModificacion *time.Time `json:"fecha_modificacion"`
+}
