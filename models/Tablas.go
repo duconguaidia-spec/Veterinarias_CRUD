@@ -44,3 +44,11 @@ type ServicioVeterinaria struct {
 	FechaCreacion *time.Time `json:"fecha_creacion"`
 	FechaModificacion *time.Time `json:"fecha_modificacion"`
 }
+type TrVeterinariaEspecialidad struct {
+	ID int `json:"id_vet_especialidad"`
+	IDVeterinaria *int `json:"id_veterinaria"`
+	IDEspecialidad *int `json:"id_especialidad"`
+	Activo *bool `json:"activo"`
+	FechaCreacion *time.Time `json:"fecha_creacion"`
+	FechaModificacion *time.Time `json:"fecha_modificacion"`
+}
