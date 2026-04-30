@@ -26,3 +26,11 @@ type ResenaVeterinaria struct {
 	FechaCreacion *time.Time `json:"fecha_creacion"`
 	FechaModificacion *time.Time `json:"fecha_modificacion"`
 }
+type ServicioGeneral struct {
+	ID int `json:"id_servicio_general"`
+	NombreServicio *string `json:"nombre_servicio"`
+	Descripcion *string `json:"descripcion"`
+	Activo *bool `json:"activo"`
+	FechaCreacion *time.Time `json:"fecha_creacion"`
+	FechaModificacion *time.Time `json:"fecha_modificacion"`
+}
