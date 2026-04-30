@@ -26,3 +26,14 @@ func GetAllEspecialidades(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, 200, list)
 }
+
+func GetEspecialidadByID(w http.ResponseWriter, r *http.Request) {
+	id := mux.Vars(r)["id"]
+	var e models.Especialidad
+	err := config.DB.QueryRow(`SELECT id_especialidad, nombre_especialidad, activo, fecha_creacion, fecha_modificacion FROM "Especialidad" WHERE id_especialidad=$1`, id).Scan(&e.ID, &e.NombreEspecialidad, &e.Activo, &e.FechaCreacion, &e.FechaModificacion)
+	if err != nil {
+		respondJSON(w, 404, map[string]string{"error": "Especialidad no encontrada"})
+		return
+	}
+	respondJSON(w, 200, e)
+}
