@@ -10,7 +10,7 @@ import (
 
 func GetAllTrVeterinariaEspecialidad(w http.ResponseWriter, r *http.Request) {
 	rows, err := config.DB.Query(`SELECT id_vet_especialidad, id_veterinaria, id_especialidad, activo, fecha_creacion, fecha_modificacion FROM "tr_VeterinariaEspecialidad"`)
-	if err != nil {
+	if err != nil {TrVeterinariaEspecialidad
 		respondJSON(w, 500, map[string]string{"error": err.Error()})
 		return
 	}
@@ -63,7 +63,7 @@ func UpdateTrVeterinariaEspecialidad(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, 200, map[string]string{"message": "Registro actualizado"})
 }
 
-func DeleteTrVeterinariaEspecialidad(w http.ResponseWriter, r *http.Request) {
+func Delete(w http.ResponseWriter, r *http.Request) {
 	id := mux.Vars(r)["id"]
 	_, err := config.DB.Exec(`DELETE FROM "tr_VeterinariaEspecialidad" WHERE id_vet_especialidad=$1`, id)
 	if err != nil {
