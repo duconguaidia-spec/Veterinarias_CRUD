@@ -36,4 +36,10 @@ r.HandleFunc("/especialidades", controllers.GetAllEspecialidades).Methods("GET")
 	r.HandleFunc("/veterinaria-especialidad/{id}", controllers.UpdateTrVeterinariaEspecialidad).Methods("PUT")
 	r.HandleFunc("/veterinaria-especialidad/{id}", controllers.DeleteTrVeterinariaEspecialidad).Methods("DELETE")
 
+	r.HandleFunc("/veterinaria-servicio", controllers.GetAllTrVeterinariaServicio).Methods("GET")
+	r.HandleFunc("/veterinaria-servicio/{id}", controllers.GetTrVeterinariaServicioByID).Methods("GET")
+	r.HandleFunc("/veterinaria-servicio", controllers.CreateTrVeterinariaServicio).Methods("POST")
+	r.HandleFunc("/veterinaria-servicio/{id}", controllers.UpdateTrVeterinariaServicio).Methods("PUT")
+	r.HandleFunc("/veterinaria-servicio/{id}", controllers.DeleteTrVeterinariaServicio).Methods("DELETE")
+
 }
