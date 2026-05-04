@@ -60,3 +60,17 @@ type TrVeterinariaServicio struct {
 	FechaCreacion *time.Time `json:"fecha_creacion"`
 	FechaModificacion *time.Time `json:"fecha_modificacion"`
 }
+type Veterinaria struct {
+	ID int `json:"id_veterinaria"`
+	NombreClinica *string `json:"nombre_clinica"`
+	Direccion *string `json:"direccion"`
+	Telefono *string `json:"telefono"`
+	CorreoPublico *string `json:"correo_publico"`
+	HorarioAtencion *string `json:"horario_atencion"`
+	CalificacionPromedio *float64  `json:"calificacion_promedio"`
+	IDUsuario *int `json:"id_usuario"`
+	Aprobado *bool `json:"aprobado"`
+	Activo *bool `json:"activo"`
+	FechaCreacion *time.Time `json:"fecha_creacion"`
+	FechaModificacion *time.Time `json:"fecha_modificacion"`
+}
