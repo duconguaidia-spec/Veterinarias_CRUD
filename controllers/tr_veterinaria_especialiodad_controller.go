@@ -63,7 +63,7 @@ func UpdateTrVeterinariaEspecialidad(w http.ResponseWriter, r *http.Request) {
 	respondJSON(w, 200, map[string]string{"message": "Registro actualizado"})
 }
 
-func Delete(w http.ResponseWriter, r *http.Request) {
+func DeleteTrVeterinariaEspecialidad(w http.ResponseWriter, r *http.Request) {
 	id := mux.Vars(r)["id"]
 	_, err := config.DB.Exec(`DELETE FROM "tr_VeterinariaEspecialidad" WHERE id_vet_especialidad=$1`, id)
 	if err != nil {
