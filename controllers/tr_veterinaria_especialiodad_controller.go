@@ -10,7 +10,7 @@ import (
 
 func GetAllTrVeterinariaEspecialidad(w http.ResponseWriter, r *http.Request) {
 	rows, err := config.DB.Query(`SELECT id_vet_especialidad, id_veterinaria, id_especialidad, activo, fecha_creacion, fecha_modificacion FROM "tr_VeterinariaEspecialidad"`)
-	if err != nil {TrVeterinariaEspecialidad
+	if err != nil {
 		respondJSON(w, 500, map[string]string{"error": err.Error()})
 		return
 	}
