@@ -1,8 +1,8 @@
 package controllers
 
 import (
-	"API_GO_CRUD/config"
-	"API_GO_CRUD/models"
+	"VETERINARIAS_CRUD/config"
+	"VETERINARIAS_CRUD/models"
 	"encoding/json"
 	"net/http"
 	"github.com/gorilla/mux"
