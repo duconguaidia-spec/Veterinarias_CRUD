@@ -18,7 +18,7 @@ func GetAllResenasVeterinaria(w http.ResponseWriter, r *http.Request) {
 	var list []models.ResenaVeterinaria
 	for rows.Next() {
 		var rv models.ResenaVeterinaria
-		if err := rows.Scan(&rv.ID, &rv.IDVeterinaria, &rv.IDUsuario, &rv.Calificacion, &rv.Comentario, &rv.FechaCreacion, &rv.FechaModificacion); err != nil {
+		if err := rows.Scan(&rv.ID, &rv.IDVeterinaria, &rv.IDUsuario, &rv.Calificacion, &rv.Comentario, &rv.FechaCreacion); err != nil {
 			respondJSON(w, 500, map[string]string{"error": err.Error()})
 			return
 		}
@@ -30,7 +30,7 @@ func GetAllResenasVeterinaria(w http.ResponseWriter, r *http.Request) {
 func GetResenaVeterinariaByID(w http.ResponseWriter, r *http.Request) {
 	id := mux.Vars(r)["id"]
 	var rv models.ResenaVeterinaria
-	err := config.DB.QueryRow(`SELECT id_resena, id_veterinaria, id_usuario, calificacion, comentario, fecha_creacion, fecha_modificacion FROM "ResenaVeterinaria" WHERE id_resena=$1`, id).Scan(&rv.ID, &rv.IDVeterinaria, &rv.IDUsuario, &rv.Calificacion, &rv.Comentario, &rv.FechaCreacion, &rv.FechaModificacion)
+	err := config.DB.QueryRow(`SELECT id_resena, id_veterinaria, id_usuario, calificacion, comentario, fecha_creacion FROM "ResenaVeterinaria" WHERE id_resena=$1`, id).Scan(&rv.ID, &rv.IDVeterinaria, &rv.IDUsuario, &rv.Calificacion, &rv.Comentario, &rv.FechaCreacion)
 	if err != nil {
 		respondJSON(w, 404, map[string]string{"error": "Reseña no encontrada"})
 		return

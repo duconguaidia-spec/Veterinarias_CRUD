@@ -24,7 +24,6 @@ type ResenaVeterinaria struct {
 	Calificacion *int `json:"calificacion"`
 	Comentario *string `json:"comentario"`
 	FechaCreacion *time.Time `json:"fecha_creacion"`
-	FechaModificacion *time.Time `json:"fecha_modificacion"`
 }
 type ServicioGeneral struct {
 	ID int `json:"id_servicio_general"`
