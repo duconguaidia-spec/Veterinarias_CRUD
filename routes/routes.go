@@ -48,9 +48,9 @@ func RegisterAllRoutes(r *mux.Router) {
 	r.HandleFunc("/veterinarias/{id}", controllers.UpdateVeterinaria).Methods("PUT")
 	r.HandleFunc("/veterinarias/{id}", controllers.DeleteVeterinaria).Methods("DELETE")
 
-	r.HandleFunc("/servicios-generales", controllers.GetAllServiciosGenerales).Methods("GET")
-	r.HandleFunc("/servicios-generales/{id}", controllers.GetServicioGeneralByID).Methods("GET")
-	r.HandleFunc("/servicios-generales", controllers.CreateServicioGeneral).Methods("POST")
-	r.HandleFunc("/servicios-generales/{id}", controllers.UpdateServicioGeneral).Methods("PUT")
-	r.HandleFunc("/servicios-generales/{id}", controllers.DeleteServicioGeneral).Methods("DELETE")
+	r.HandleFunc("/serviciosgenerales", controllers.GetAllServiciosGenerales).Methods("GET")
+	r.HandleFunc("/serviciosgenerales/{id}", controllers.GetServicioGeneralByID).Methods("GET")
+	r.HandleFunc("/serviciosgenerales", controllers.CreateServicioGeneral).Methods("POST")
+	r.HandleFunc("/serviciosgenerales/{id}", controllers.UpdateServicioGeneral).Methods("PUT")
+	r.HandleFunc("/serviciosgenerales/{id}", controllers.DeleteServicioGeneral).Methods("DELETE")
 }
